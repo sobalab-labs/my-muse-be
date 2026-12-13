@@ -1,4 +1,6 @@
 spring:
+    config:
+        import: optional:file:.env[.properties]
     datasource:
         url: jdbc:postgresql://localhost:5432/mymuse
         username: mymuse
@@ -18,7 +20,6 @@ spring:
                         redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
                         scope:
                             - profile_nickname
-                            - account_email
                         client-name: Kakao
                 provider:
                     kakao:

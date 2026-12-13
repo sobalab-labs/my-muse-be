@@ -1,4 +1,4 @@
-name: mymuse-api-local
+name: mymuse-api
 
 services:
   postgres:

@@ -23,13 +23,19 @@ public class SecurityConfig {
 
     private final AppOidcUserService oidcUserService;
     private final AppOAuth2UserService oauth2UserService;
+    private final OAuth2Properties oAuth2Properties;
+
+    private static final String AUTH_SUCCESS_PATH = "/auth/callback";
+    private static final String AUTH_FAILURE_PATH = "/auth/error";
 
     @Bean
     SecurityFilterChain web(HttpSecurity http) throws Exception {
-        var successHandler = new SimpleUrlAuthenticationSuccessHandler("/");
+        var successHandler = new SimpleUrlAuthenticationSuccessHandler(
+                oAuth2Properties.defaultTargetUrl() + AUTH_SUCCESS_PATH);
         successHandler.setAlwaysUseDefaultTargetUrl(false);
 
-        var failureHandler = new SimpleUrlAuthenticationFailureHandler("/login?error=oauth");
+        var failureHandler = new SimpleUrlAuthenticationFailureHandler(
+                oAuth2Properties.defaultTargetUrl() + AUTH_FAILURE_PATH);
 
         return http
                 .authorizeHttpRequests(a -> a
