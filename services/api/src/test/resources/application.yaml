@@ -1,0 +1,12 @@
+# Test-only OAuth registration; database connections come from Testcontainers.
+spring:
+    security:
+        oauth2:
+            client:
+                registration:
+                    google:    
+                        client-id: test-client
+                        client-secret: test-secret
+app:
+    oauth2:
+        defaultTargetUrl: http://localhost:3000

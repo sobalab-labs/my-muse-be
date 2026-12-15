@@ -13,6 +13,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithAnonymousUser;
@@ -39,6 +40,7 @@ import com.sobalab.mymuse.api.service.UserService;
         UserController.class
 })
 @Import(SecurityConfig.class)
+@EnableConfigurationProperties(OAuth2Properties.class)
 class SecurityConfigTests {
 
     private static final String ARTIST_ID = "123e4567-e89b-12d3-a456-426614174000";
